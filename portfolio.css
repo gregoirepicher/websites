@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--bg:#111923;--fg:#f5f1e8;--mute:#bac9d8;--accent:#f7c785;--line:#324050;--paper:#f4efe5;--ink:#182533;--soft:#435063;font-family:Inter,Arial,sans-serif}
+*,*:before,*:after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);line-height:1.55}a{color:inherit}a:focus-visible{outline:3px solid #638fe8;outline-offset:4px}img{display:block;width:100%;height:auto}p,figure,h1,h2,h3{margin:0}.shell{width:min(1152px,calc(100% - 100px));margin-inline:auto}.skip{position:absolute;z-index:5;left:1rem;top:1rem;padding:.6rem;background:var(--paper);color:var(--ink);transform:translateY(-300%)}.skip:focus{transform:none}.bar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:.64rem;font-weight:700;letter-spacing:.14em}.brand span:first-child{display:grid;place-items:center;min-width:38px;min-height:38px;border:1px solid #617790;color:var(--accent);font-size:.9rem;letter-spacing:.045em}.bar nav{display:flex;flex-wrap:wrap;gap:clamp(8px,3vw,34px)}.bar nav a{text-decoration:none;color:var(--mute);font-size:.86rem}.bar nav a:hover,.footer a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.1fr .88fr;align-items:end;gap:7%;min-height:539px;padding-top:22px}.intro{padding:58px 0 60px;align-self:center}.eyebrow{display:flex;align-items:center;gap:9px;font-family:ui-monospace,Consolas,monospace;font-size:.73rem;letter-spacing:.16em;font-weight:700;color:var(--accent)}.dot{height:7px;width:7px;background:var(--accent);border-radius:50%;flex:none}.hero h1{font-size:clamp(4rem,8.5vw,7.95rem);line-height:.88;letter-spacing:-.072em;font-weight:800;margin:23px 0 24px}.hero h1 span{color:var(--accent)}.job{font-size:clamp(1.05rem,2.1vw,1.48rem);font-weight:700}.summary{color:var(--mute);max-width:37ch;margin-top:9px;font-size:1.04rem}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:45px;padding:10px 16px;border:1px solid transparent;font-weight:700;text-decoration:none;font-size:.88rem}.primary{background:var(--accent);color:#17202b}.primary:hover{background:#ffdcad}.outline{border-color:#61738a}.outline:hover{border-color:var(--accent);color:var(--accent)}.portrait{position:relative;min-width:0;isolation:isolate;line-height:0;height:min(42vw,455px);display:flex;justify-content:center;align-items:end}.portrait::before{content:"";position:absolute;inset:14% 1% 0;background:radial-gradient(ellipse at 50% 47%,#3c526d 0,#223247 48%,transparent 75%);z-index:-1}.portrait img{object-fit:contain;object-position:center bottom;height:100%;width:100%}
+.work{background:var(--paper);color:var(--ink);padding:66px 0 72px}.work .eyebrow{color:#665333}.section-head{display:flex;justify-content:space-between;align-items:end;gap:26px;margin-bottom:27px}.section-head>p{max-width:35ch;color:var(--soft);font-size:.94rem;padding-bottom:4px}.section-head h2,.about h2,.contact h2{font-size:clamp(2.6rem,5.1vw,4.3rem);line-height:.98;letter-spacing:-.059em;margin-top:10px}.credits{display:grid;grid-template-columns:1fr 1fr;column-gap:23px;row-gap:32px}.credit{min-width:0}.media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#222d3e;color:#fff}.media img{height:100%;object-fit:cover;transition:transform .28s ease}.media:hover img{transform:scale(1.035)}.media::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none}.play,.watch{position:absolute;z-index:1;background:#121922;color:#fff}.play{display:grid;place-items:center;left:13px;bottom:13px;width:41px;height:41px;border-radius:50%;font-size:.82rem;padding-left:2px}.watch{right:13px;bottom:13px;padding:7px 10px;font-size:.7rem;letter-spacing:.015em}.media:hover .play,.media:focus-visible .play{background:#fff;color:#142231}.details{display:grid;grid-template-columns:24px 1fr;gap:10px;border-bottom:1px solid #cdd0ca;padding:14px 0 16px}.number{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;color:#645e52;padding-top:6px}.details h3{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.12;letter-spacing:-.042em}.credit-role{font-weight:700;color:#405a74;margin:4px 0 3px;font-size:.87rem}.description{color:var(--soft);font-size:.88rem;max-width:56ch}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:7%;padding-block:73px}.about-copy>p{color:var(--mute);margin-bottom:13px;max-width:64ch}.about ul{display:flex;gap:7px;flex-wrap:wrap;list-style:none;margin:19px 0 0;padding:0}.about li{font-size:.75rem;border:1px solid #455a72;padding:5px 8px}.contact{background:#1d2c3d;border-block:1px solid #3a4c61}.contact-inner,.footer{display:flex;justify-content:space-between;align-items:center;gap:22px}.contact-inner{padding-block:37px}.footer{padding-block:23px;color:var(--mute);font-size:.75rem}.footer a{text-decoration:none}
+@media(max-width:860px){.shell{width:calc(100% - 56px)}.hero{min-height:0;gap:4%}.intro{padding-block:44px}.work,.about{padding-block:54px}}
+@media(max-width:630px){.shell{width:calc(100% - 36px)}.bar{min-height:62px}.brand span:nth-child(2){display:none}.bar nav{gap:14px}.bar nav a{font-size:.78rem}.hero{display:grid;grid-template-columns:1fr;padding-top:0;gap:0}.intro{padding:40px 0 9px}.hero h1{font-size:clamp(3.8rem,17vw,5.8rem);margin:16px 0}.summary{font-size:.94rem}.actions{margin-top:17px}.portrait{height:clamp(190px,57vw,270px);justify-content:center}.portrait img{width:auto;max-width:100%}.work,.about{padding-block:44px}.section-head{display:block;margin-bottom:20px}.section-head>p{margin-top:12px}.credits{grid-template-columns:1fr;row-gap:24px}.about{grid-template-columns:1fr;gap:20px}.about h2 br{display:none}.about h2 br:after{content:" "}.contact-inner{align-items:start;flex-direction:column;gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.media img{transition:none}.media:hover img{transform:none}}
+
+/* Original-site palette, adapted to the portfolio layout. */
+:root{--bg:#1a1a2e;--fg:#f0f0f0;--mute:#c0c4d8;--accent:#e2b04a;--line:rgba(226,176,74,.18);--paper:#16213e;--ink:#f0f0f0;--soft:#c0c4d8}
+body{background:linear-gradient(150deg,#1a1a2e 6%,#16213e 65%,#1a1a2e)}
+.bar{justify-content:flex-end}.bar nav a{color:#d1d3e2}.primary{color:#1a1a2e}.primary:hover{background:#f0c060}.outline{border-color:#697996}
+.portrait{width:min(100%,420px);height:auto;aspect-ratio:1;align-self:center;justify-self:center}
+.portrait::before{inset:0;background:radial-gradient(circle closest-side,rgba(15,52,96,.95),rgba(15,52,96,0) 100%)}
+.portrait img{width:100%;height:100%;object-fit:cover;mask-image:radial-gradient(circle closest-side at 50% 50%,#000 77%,rgba(0,0,0,.96) 83%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 25%,transparent 46%);mask-composite:add;-webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,#000 77%,rgba(0,0,0,.96) 83%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 25%,transparent 46%);-webkit-mask-composite:source-over}
+.work{background:#16213e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work .eyebrow,.credit-role{color:#e2b04a}.number{color:#c0c4d8}.details{border-color:rgba(168,186,212,.22)}.play,.watch{background:#16213e;color:#fff}
+.credits{grid-template-columns:repeat(3,minmax(0,1fr))}.contact{background:#16213e;border-color:var(--line)}
+@media(max-width:850px){.credits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){.bar{justify-content:center}.portrait{width:min(72%,285px);margin-block:8px 12px}.portrait img{width:100%}.credits{grid-template-columns:minmax(0,1fr)}}
+.extra-credit{margin-top:28px;color:var(--mute);font-size:.88rem}.extra-credit a{color:var(--accent);text-underline-offset:.16em}
+
+/* Credit captions do not use ordinal markers. */
+.details{display:block}
+
+/* Maintain the theatrical poster's complete composition inside a wide card. */
+.poster-media{isolation:isolate;background:#211c24}
+.poster-media::before{content:"";position:absolute;inset:-12px;background:center 41%/cover url("assets/nut-job-universal-poster.jpg");filter:blur(13px) brightness(.46);z-index:-1}
+.poster-media img{object-fit:contain;transform:none!important}
+
+/* Keep the desktop three-card rhythm, centering a final pair without stretching them. */
+@media(min-width:851px){
+  .credits{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .credits>.credit{grid-column:span 2}
+  .credits>.credit:nth-last-child(2):nth-child(3n+1){grid-column:2 / span 2}
+  .credits>.credit:last-child:nth-child(3n+2){grid-column:4 / span 2}
+  .credits>.credit:last-child:nth-child(3n+1){grid-column:3 / span 2}
+}
+
+/* Keep the large hero type and portrait while shortening the desktop stage. */
+@media(min-width:861px){.hero{min-height:392px;padding-top:14px}.intro{padding-block:10px 7px}.hero h1{font-size:clamp(4rem,8vw,7.2rem);margin-block:19px 20px}.actions{margin-top:22px}.portrait{width:min(100%,372px)}.work{padding-top:62px}}
+/* Image and video label share one semantic link; only the play controls sit over the art. */
+.media{aspect-ratio:auto;overflow:visible;background:transparent;text-decoration:none}
+.media::after{display:none}
+.media-frame{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#16213e}
+.media-frame img{position:relative;z-index:0}
+.media-frame::after{content:"";position:absolute;inset:76% 0 0;background:linear-gradient(transparent,rgba(12,21,39,.25));pointer-events:none}
+.play{z-index:2;background:#16213e;color:#fff}
+.watch{position:static;display:inline-flex;align-items:center;gap:.42em;background:none;color:#dbe6f4;padding:0;margin-top:7px;font-size:.75rem;font-weight:600;letter-spacing:.025em;line-height:1.4}
+.media:hover .watch,.media:focus-visible .watch{color:#f0c060;text-decoration:underline;text-underline-offset:.18em}
+.credit-role{color:#d9b778;font-weight:600}.description{color:#d1d6e6}.details{padding-top:10px}
+
+/* Keep all five navigation labels readable at narrow phone widths. */
+@media(max-width:380px){.bar nav{column-gap:10px;row-gap:5px}.bar nav a{white-space:nowrap}}
+
+.about-copy p a{color:var(--accent);text-underline-offset:.16em}.about-copy p a:hover{color:var(--fg)}
