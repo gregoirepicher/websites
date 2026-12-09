@@ -57,6 +57,11 @@ body{background:linear-gradient(150deg,#1a1a2e 6%,#16213e 65%,#1a1a2e)}
 .about-copy p a{color:var(--accent);text-underline-offset:.16em}.about-copy p a:hover{color:var(--fg)}
 
 /* Portfolio nameplate and new short link. */
-.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.042em;line-height:.92;font-size:clamp(4rem,7.5vw,6.65rem)}
-@media(max-width:630px){.hero h1{font-size:clamp(3.65rem,15vw,5.6rem)}}
+.hero h1{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-weight:650;letter-spacing:-.048em;line-height:.98;font-size:clamp(3.8rem,7vw,6.2rem)}
+@media(max-width:630px){.hero h1{font-size:clamp(3.25rem,13.5vw,5.4rem)}}
+.hero .eyebrow{color:#b1c9e5}
+.hero .eyebrow .dot{background:#b1c9e5}
+.hero .primary{background:#9eb9d6;color:#132036}
+.hero .primary:hover{background:#bfd2e8}
+.hero .outline:hover{color:#b1c9e5;border-color:#b1c9e5}
 .bar nav a[aria-current=page],.about-copy p a{color:var(--accent);text-underline-offset:.16em}
