@@ -55,3 +55,8 @@ body{background:linear-gradient(150deg,#1a1a2e 6%,#16213e 65%,#1a1a2e)}
 @media(max-width:380px){.bar nav{column-gap:10px;row-gap:5px}.bar nav a{white-space:nowrap}}
 
 .about-copy p a{color:var(--accent);text-underline-offset:.16em}.about-copy p a:hover{color:var(--fg)}
+
+/* Portfolio nameplate and new short link. */
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.042em;line-height:.92;font-size:clamp(4rem,7.5vw,6.65rem)}
+@media(max-width:630px){.hero h1{font-size:clamp(3.65rem,15vw,5.6rem)}}
+.bar nav a[aria-current=page],.about-copy p a{color:var(--accent);text-underline-offset:.16em}
