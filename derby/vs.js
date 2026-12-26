@@ -161,7 +161,7 @@ function qrBits(text){const D=[...TE.encode(text)],CAP=[19,34,55,80,108],EC=[7,1
   for(let i=8;i<n-8;i++)M[6][i]=M[i][6]=i&1?0:1;let f=1<<3,r=f<<10;for(let i=14;i>=10;i--)if(r>>i&1)r^=0x537<<i-10;f=(f<<10|r)^0x5412; // level L, pattern 0
   const F=i=>f>>i&1;for(let i=0;i<15;i++){const y=i<6?i:i<8?i+1:n-15+i,x=i<8?n-1-i:i<9?7:14-i;M[y][8]=F(i);M[8][x]=F(i)}M[n-8][8]=1;
   let k=0,up=true;for(let x=n-1;x>0;x-=2){if(x===6)x--;for(let j=0;j<n;j++){const y=up?n-1-j:j;for(const c of[x,x-1])if(M[y][c]===null)M[y][c]=(all[k++]||0)^((y+c)%2===0?1:0)}up=!up}return M}
-function qr(text){const M=qrBits(text);if(!M)return null;const n=M.length+8,c=el('canvas','qr');c.width=c.height=n*6;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n*6,n*6);x.fillStyle='#000';M.forEach((r,i)=>r.forEach((b,j)=>{if(b)x.fillRect((j+4)*6,(i+4)*6,6,6)}));c.setAttribute('role','img');c.setAttribute('aria-label','Square to scan with the other phone');return c}
+function qr(text){const M=qrBits(text);if(!M)return null;const n=M.length+8,c=el('canvas','qr');c.width=c.height=n*6;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n*6,n*6);x.fillStyle='#000';M.forEach((r,i)=>r.forEach((b,j)=>{if(b)x.fillRect((j+4)*6,(i+4)*6,6,6)}));c.setAttribute('role','img');c.setAttribute('aria-label','Square to scan with the other device');return c}
 VS.qr=qrBits;VS.room=()=>room;VS.host=host;VS.join=join;
 $('#vsGo').onclick=()=>VS.open();addEventListener('hashchange',()=>{const m=/room=([a-z0-9]{6})/i.exec(location.hash);if(m&&m[1].toUpperCase()!==room?.code)VS.link()});
 })();
