@@ -4,6 +4,7 @@
 <body><canvas id="gl"></canvas><canvas id="over"></canvas>
 <div id="hud" hidden>
   <div class="bug"><div class="stage"><b id="hStage"></b><span id="hRival"></span></div><div class="hr"><i>HOME RUNS</i><b id="hHr">0</b></div><div class="clock"><i>TIME</i><b id="hClock">60</b></div></div>
+  <div id="opp" hidden><b></b><i></i><span></span><em></em></div>
   <div id="call"><b></b><span></span></div><div id="banner"><b></b><span></span></div>
   <div id="feet"><b></b><span>FEET</span></div>
   <div id="card"><div class="dist"><b></b><i>FEET</i></div><div><i>EXIT VELO</i><b></b></div><div><i>LAUNCH</i><b></b></div><div><i>APEX</i><b></b></div><div class="pw"><i>POWER</i><b></b><em><u></u></em></div></div>
@@ -13,7 +14,8 @@
 <button id="full" aria-label="Full screen" title="Full screen (F)" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 <div id="song"><b></b><span></span></div>
 <video id="bg" src="film/menu.mp4" poster="film/poster.jpg" muted loop autoplay playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-<div id="menu"><div class="title"><small>DERBY TIME</small><h1>SHOWTIME</h1></div><div id="result" hidden></div><div id="parks"></div><div id="rows"></div><div id="go"><button id="play">PLAY BALL</button><button id="tourGo" class="alt">STADIUM TOUR</button><button id="filmGo" class="alt">WATCH THE HYPE FILM</button></div><p id="note"></p></div>
+<video id="win" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+<div id="menu"><div class="title"><small>DERBY TIME</small><h1>SHOWTIME</h1></div><div id="result" hidden></div><div id="parks"></div><div id="rows"></div><div id="go"><button id="play">PLAY BALL</button><button id="vsGo" class="alt">HEAD TO HEAD</button><button id="tourGo" class="alt">STADIUM TOUR</button><button id="filmGo" class="alt">WATCH THE HYPE FILM</button></div><p id="note"></p></div>
 <div id="sky"></div>
 <div id="tour" hidden>
   <video id="tFilm" playsinline muted preload="none"></video><div id="tMarks"></div>
@@ -22,5 +24,6 @@
   <footer><div class="tb"><button id="tPrev" aria-label="Previous stop">‹</button><button id="tNext" aria-label="Next stop">›</button><button id="tCruise">CRUISE</button><button data-fly="orbit">FLY AROUND THE PARK</button><button data-fly="ride">RIDE THE DIPS</button><span id="tHint"></span></div><div id="tStops"></div></footer>
 </div>
 <div id="film" hidden><video id="fv" controls playsinline preload="none" poster="film/poster.jpg"></video><button id="filmBack">‹ &nbsp;BACK TO THE GAME</button></div>
+<div id="vs" hidden><div id="vsBox"></div></div>
 <div id="load"><span>WARMING UP</span><em><u></u></em></div>
-<script src="show.js"></script><script src="tour.js"></script></body></html>
+<script src="show.js"></script><script src="tour.js"></script><script src="vs.js"></script></body></html>
