@@ -1,9 +1,10 @@
-/* vs.js : HEAD TO HEAD. Two people on one device, batting in turn; or on two phones at the same time.
-   Two phones: no server of our own. Both connect to free public message relays (two at once, in case one is down) and pass
-   small messages about scores and hits, scrambled with a key made from the room code. Each message holds the whole state,
-   so a lost one does no harm. Nothing personal is sent. */
+/* vs.js : HEAD TO HEAD. Two people on one device, batting in turn; or on two devices at the same time.
+   Two devices: both connect to our own relay (the Relay folder) and to two free public ones, all at once, so
+   that any one of them can carry the game. They pass small messages about scores and hits, scrambled with a key made from the
+   room code. Each message holds the whole state, so a lost one does no harm. Nothing personal is sent. */
 (()=>{'use strict';const K=window.SHOWKIT;if(!K)return;const{$,opt,G,PARKS,LENS,HOURS,SKIES,LEVELS}=K;
-const RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',SHORT=20,GONE=7000;
+const OWN='wss://derby-relay.gregoirepicher.workers.dev',/* our own relay; empty this to play on the public ones alone */
+  RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',SHORT=20,GONE=7000,IDLE=30*60e3;
 const int=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||0)),mark=r=>`${r.hr} HOME RUN${r.hr===1?'':'S'}`,feet=n=>n>0?`LONGEST ${Math.round(n)} FT`:'',clock=s=>{s=Math.max(0,Math.ceil(s));return`${s/60|0}:${String(s%60).padStart(2,'0')}`};
 const dice=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const rand=()=>crypto.getRandomValues(new Uint32Array(1))[0];
@@ -65,11 +66,21 @@ class Relay{
         else if(h===9){clearTimeout(t);this.up=true;this.tries=0;clearInterval(this.ping);this.ping=setInterval(()=>{if(w.readyState===1)w.send(new Uint8Array([0xC0,0]))},25000);this.state()}
         else if(h===3){const l=b[0]<<8|b[1];this.got(b.slice(2+l))}}};
     w.onclose=()=>{clearTimeout(t);clearInterval(this.ping);if(this.ws!==w)return;const was=this.up;this.up=false;if(was)this.state();this.again()}}
-  again(){if(!this.dead){clearTimeout(this.wait);this.wait=setTimeout(()=>this.dial(),Math.min(6000,700*2**this.tries++))}}
+  again(){if(!this.dead){clearTimeout(this.wait);this.wait=setTimeout(()=>this.dial(),Math.min(this.tries<8?6000:30000,700*2**this.tries++))}}
   /** a phone that slept: do not wait for the old line to be given up */
   wake(){if(!this.dead&&(!this.ws||this.ws.readyState>1)){clearTimeout(this.wait);this.tries=0;this.dial()}}
   send(bytes){if(this.up&&this.ws.readyState===1)this.ws.send(packet(0x30,str(this.topic),bytes))}
   close(){this.dead=true;this.up=false;clearTimeout(this.wait);clearInterval(this.ping);try{this.ws.close()}catch{}}
+}
+
+/** our own relay: the room is in the address, and what is sent is the message itself */
+class OwnRelay extends Relay{
+  dial(){if(this.dead)return;let w,heard=0;try{w=new WebSocket(this.url+'/room/'+this.topic.slice(4))}catch{return this.again()}this.ws=w;w.binaryType='arraybuffer';const t=setTimeout(()=>w.close(),12000);
+    w.onopen=()=>{clearTimeout(t);this.up=true;heard=Date.now();clearInterval(this.ping);this.ping=setInterval(()=>{if(Date.now()-heard>50000)return this.drop(w);if(w.readyState===1)w.send('ping')},20000);this.state()};
+    w.onmessage=e=>{heard=Date.now();this.tries=0;if(typeof e.data!=='string')this.got(new Uint8Array(e.data))};
+    w.onclose=()=>{clearTimeout(t);this.drop(w)}}
+  drop(w){if(this.ws!==w)return;clearInterval(this.ping);this.ws=null;w.onclose=w.onmessage=null;try{w.close()}catch{}const was=this.up;this.up=false;if(was)this.state();this.again()}
+  send(bytes){if(this.up&&this.ws?.readyState===1)this.ws.send(bytes)}
 }
 
 // ------------------------------------------------------------------ a room for two
@@ -80,16 +91,20 @@ function enter(code,isHost,old){if(!window.crypto?.subtle||!window.WebSocket){sh
 
 class Room{
   constructor(code,isHost,old){Object.assign(this,{code,host:isHost,id:old?.id||rand().toString(36)+rand().toString(36),seq:Date.now(),r:old?.r||0,rd:old?.rd||0,lap:old?.lap||0,seed:old?.seed||0,ph:'lobby',hr:old?.hr||0,lg:old?.lg||0,hits:0,last:null,count:0,ver:0,loaded:false,born:Date.now(),guest:old?.guest||'',score:old?.score||[0,0],counted:old?.counted||0,
-    them:{id:'',at:0,seq:0,ph:'',r:0,rd:0,hr:0,lg:0,ck:0,k:0,ld:false},view:'',mine:isHost?null:{...opt}});
+    touch:Date.now(),beats:0,them:{id:'',at:0,seq:0,ph:'',r:0,rd:0,hr:0,lg:0,ck:0,k:0,ld:false},view:'',mine:isHost?null:{...opt}});
     if(old?.playing)this.ph='done'; // he reloaded in the middle of a round: what he had stands
     this.relays=[]}
   async open(){this.draw();history.replaceState(null,'','#room='+this.code);this.persist();
     const base=await crypto.subtle.importKey('raw',TE.encode(this.code),'PBKDF2',false,['deriveBits']),bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:TE.encode('derby time showtime'),iterations:120000},base,384));
     this.key=await crypto.subtle.importKey('raw',bits.slice(16),'AES-GCM',false,['encrypt','decrypt']);if(room!==this)return;
     const topic='dts/'+[...bits.slice(0,16)].map(b=>b.toString(16).padStart(2,'0')).join('');
-    this.relays=RELAYS.map(u=>new Relay(u,topic,b=>this.hear(b),()=>{this.draw();this.send()}));this.beat=setInterval(()=>{this.send();this.draw()},1000);
+    const hear=b=>this.hear(b),state=()=>{this.draw();this.send()};this.relays=[...(OWN?[new OwnRelay(OWN,topic,hear,state)]:[]),...RELAYS.map(u=>new Relay(u,topic,hear,state))];this.beat=setInterval(()=>this.pulse(),1000);
     this.seen=()=>{if(document.hidden)this.hid=performance.now();else{if(this.hid&&this.ph==='play'&&G.phase!=='over')G.clock=Math.max(0,G.clock-(performance.now()-this.hid)/1000);this.hid=0;this.relays.forEach(r=>r.wake());this.stay();this.send()}};document.addEventListener('visibilitychange',this.seen);
     this.bye=()=>this.say_({x:1});addEventListener('pagehide',this.bye);this.stay();if(this.host)this.fetch()}
+  /** once a second. A room where nobody comes speaks less and less, and one where nothing happens for half an hour closes: a forgotten tab must not use up the relay's day */
+  pulse(){const n=Date.now(),busy=this.ph==='play'||this.count>0;if(!busy&&n-this.touch>IDLE)return this.expire();
+    const wait=busy||this.live()?0:n-Math.max(this.touch,this.them.at),every=wait>6e5?20:wait>9e4?5:1;if(++this.beats%every===0)this.send();this.draw()}
+  expire(){K.toMenu();show('mid',el('h2','','THE ROOM HAS CLOSED'),el('p','','Nothing happened here for half an hour.'),btn('HEAD TO HEAD',()=>VS.open(),'gold'),btn('MAIN MENU',()=>VS.shut(),'plain'))}
   /** keep the screen on while the two of them wait and play */
   async stay(){try{if(room===this&&!document.hidden)this.lock=await navigator.wakeLock?.request('screen')}catch{}}
   close(){this.send({x:1});clearInterval(this.beat);document.removeEventListener('visibilitychange',this.seen);removeEventListener('pagehide',this.bye);this.lock?.release?.().catch(()=>{});const R=this.relays;this.relays=[];setTimeout(()=>R.forEach(r=>r.close()),400);save(null);history.replaceState(null,'',location.pathname+location.search);
@@ -107,19 +122,20 @@ class Room{
     if(this.host){if(this.guest&&o.i!==this.guest){if(this.them.at&&Date.now()-this.them.at<25000&&!this.them.left)return;/* the room is taken */}if(this.guest!==o.i){if(o.x)return;this.guest=o.i;this.them.seq=0;this.them.k=o.k|0;this.persist()}}
     else if(o.g&&o.g!==this.id){if(!this.full&&this.them.id!==o.i||Date.now()-this.born>4000&&!this.live())this.full=true;this.draw();return}
     const T=this.them;if(o.i===T.id&&o.n<=T.seq)return; // the same words by the other relay, or late
-    const back=T.id&&!this.live();Object.assign(T,{id:o.i,seq:+o.n||0,at:o.x?0:Date.now(),left:!!o.x,ph:String(o.ph),r:int(o.r,0,1e6),rd:int(o.rd,0,1e6),hr:int(o.hr,0,999),lg:int(o.lg,0,900),ck:int(o.ck,0,999),ld:!!o.ld});this.full=false;
+    if(o.rd!==T.rd||o.ph!==T.ph)this.touch=Date.now();
+    const back=!this.live();if(back)this.touch=Date.now();Object.assign(T,{id:o.i,seq:+o.n||0,at:o.x?0:Date.now(),left:!!o.x,ph:String(o.ph),r:int(o.r,0,1e6),rd:int(o.rd,0,1e6),hr:int(o.hr,0,999),lg:int(o.lg,0,900),ck:int(o.ck,0,999),ld:!!o.ld});this.full=false;
     if(!this.host&&Array.isArray(o.s))this.follow(o);
     const k=int(o.k,0,1e6);if(k>T.k&&o.b&&this.ph==='play'&&T.ph==='play')this.theirs(o.b);T.k=k;
     if(this.host)this.maybe();if(back)this.send();this.settle();this.draw()}
   /** guest: the host's park, time, weather and rules */
   follow(o){const[p,h,w,l,pw,n]=o.s,park=int(p,0,PARKS.length-1);if(this.ver!==o.v||!this.got){this.got=true;this.ver=o.v;Object.assign(opt,{park,hour:int(h,0,3),sky:int(w,0,5),level:int(l,0,3),power:int(pw,1,10),len:int(n,0,LENS.length-1)});if(this.ph==='lobby')this.rd=this.r;this.fetch()}
     if(o.r>this.r&&o.sd!=null&&this.rd>=o.r){this.r=int(o.r,0,1e6);this.seed=o.sd|0;this.lap=int(o.lp,0,99);this.countdown(o.go?o.go/1000:.6)}}
-  async fetch(){this.loaded=false;const t=this.tok=(this.tok||0)+1;try{await K.load(PARKS[opt.park][0])}catch(e){console.error(e);return}if(t===this.tok&&room===this){this.loaded=true;this.send();if(this.host)this.maybe();this.draw()}}
+  async fetch(){this.touch=Date.now();this.loaded=false;const t=this.tok=(this.tok||0)+1;try{await K.load(PARKS[opt.park][0])}catch(e){console.error(e);return}if(t===this.tok&&room===this){this.loaded=true;this.send();if(this.host)this.maybe();this.draw()}}
   /** host: both have said yes and both have the park */
   maybe(){if(this.count>0||this.ph==='play'||this.rd<=this.r||this.them.rd<=this.r||!this.loaded||!this.them.ld||!this.live())return;
     const tie=this.r>0&&this.ph==='done'&&this.hr===this.them.hr&&this.them.r===this.r;this.lap=tie?this.lap+1:0;this.r++;this.seed=rand()|0;this.countdown(3.4)}
   countdown(s){this.count=s;this.ph='count';this.hr=this.lg=0;this.view='';K.winner(false);this.send();this.draw()}
-  ready(){K.sound();K.songOn();this.rd=this.r+1;this.persist();this.send();if(this.host)this.maybe();this.draw()}
+  ready(){this.touch=Date.now();K.sound();K.songOn();this.rd=this.r+1;this.persist();this.send();if(this.host)this.maybe();this.draw()}
 
   // -------------------------------------------------------------- playing
   tick(dt,g){if(this.count>0){const a=Math.ceil(this.count);this.count-=dt;const b=Math.ceil(this.count);if(a!==b&&b>0)K.play('Tick',.6);if(this.count<=0){this.count=0;this.ph='play';this.hits=0;this.last=null;this.view='';hide();K.start(0);this.persist();this.send()}else if(a!==b||!this.view)this.draw()}
@@ -128,7 +144,7 @@ class Room{
   theirs(b){const n=v=>Math.max(-9999,Math.min(9999,+v||0));if(!Array.isArray(b.f)||b.f.length!==3)return;K.ghost(b.f.map(n),{ev:int(b.e,0,140),la:n(b.l),spray:n(b.s),back:n(b.b),side:n(b.d)});K.play('Crack0',.18);
     const o=$('#opp');o.children[3].textContent=b.w?'IN THE WATER':int(b.t,0,900)+' FEET';o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop')}
   opp(){const o=$('#opp'),T=this.them,c=o.children,here=this.live();o.hidden=false;const t=[String(T.r===this.r?T.hr:0),'OPPONENT',!here?(T.left?'LEFT THE GAME':'NO SIGNAL'):T.r!==this.r||T.ph==='count'?'GETTING READY':T.ph==='done'?'FINISHED':clock(T.ck)+' LEFT'];for(let i=0;i<3;i++)if(c[i].textContent!==t[i])c[i].textContent=t[i];o.classList.toggle('lost',!here)}
-  done(g){this.ph='done';this.hr=g.hr;this.lg=g.long;this.doneAt=Date.now();this.persist();this.send();$('#opp').hidden=true;this.view='';this.settle();this.draw()}
+  done(g){this.touch=Date.now();this.ph='done';this.hr=g.hr;this.lg=g.long;this.doneAt=Date.now();this.persist();this.send();$('#opp').hidden=true;this.view='';this.settle();this.draw()}
   final(){return this.ph==='done'&&(this.them.r===this.r&&this.them.ph==='done'||this.them.r>this.r)}
   settle(){if(!this.final()||this.counted===this.r)return;this.counted=this.r;this.res=[{hr:this.hr,long:this.lg},{hr:this.them.hr,long:this.them.lg}];const d=this.hr-this.them.hr;if(d)this.score[d>0?0:1]++;this.view='';this.persist();if(d>0)K.winner(true);else K.play(d?'Groan':'Horn',d?.7:.4)}
 
