@@ -1,0 +1,42 @@
+/* Brings the news page into the same look by re-pointing the variables style.css already uses. */
+:root {
+    --color-bg: #0d1016; --color-bg-alt: #141922; --color-surface: #1a212c;
+    --color-text: #cbd3df; --color-text-muted: #a3aebf; --color-heading: #eef1f6;
+    --color-accent: #a9c6ea; --color-accent-hover: #c6dbf5;
+    --font-body: var(--font); --font-heading: var(--font); --max-width: 1240px;
+}
+.news-hero { padding: clamp(36px, 5vw, 64px) 0 28px; text-align: left; background: none; }
+.news-hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 640; }
+.news-hero .hero-tagline { margin: 0; max-width: none; }
+.news-controls { justify-content: flex-start; margin-top: 22px; }
+.news-main { padding-top: 12px; }
+.container { width: min(1240px, 100% - clamp(40px, 8vw, 112px)); max-width: none; padding: 0; }
+.btn { border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); padding: 10px 20px; font: 600 .95rem var(--font); text-transform: none; letter-spacing: 0; cursor: pointer; }
+.btn:hover { background: none; color: var(--text); border-color: var(--accent); }
+.btn-sm { padding: 6px 14px; font-size: .88rem; }
+.briefing-section, .news-box, .yt-card, .saved-section { border-color: var(--line); border-radius: var(--radius); }
+.news-box:hover, .yt-card:hover { border-color: rgba(190, 208, 232, .34); }
+.briefing-header, .saved-header, .news-box-header { background: none; border-color: var(--line); }
+.briefing-body { max-height: none; font-size: 1.02rem; padding: 24px clamp(20px, 3vw, 36px) 32px; }
+.briefing-body p, .briefing-body li { max-width: 78ch; }
+.briefing-body h2, .briefing-body h3 { font-size: 1.1rem; color: var(--text); margin-top: 24px; letter-spacing: 0; font-stretch: 100%; line-height: 1.3; }
+.briefing-title { font-size: 1.35rem; line-height: 1.2; }
+.yt-section-title { font-size: 1.6rem; }
+.news-box-header h3 { font-size: 1rem; color: var(--text); }
+.news-link { font-size: .95rem; }
+.news-meta, .news-source, .briefing-subtitle, .news-timestamp { font-size: .84rem; }
+.chat-model-badge { background: rgba(169, 198, 234, .16); color: var(--accent); text-transform: none; letter-spacing: 0; border-radius: 999px; font-weight: 600; font-size: .78rem; }
+.chat-panel { width: 380px; border-color: rgba(190, 208, 232, .28); }
+.chat-ai { background: var(--color-surface); }
+.chat-user { background: rgba(169, 198, 234, .16); }
+.chat-input, .chat-input-area { border-color: var(--line); }
+@media (max-width: 640px) { .chat-panel { width: 100%; } }
+
+/* style.css sets a fixed phone height after its collapsed rule, so the assistant could never close on a phone. */
+.chat-body.chat-body-collapsed { height: 0; }
+.chat-model-badge { white-space: nowrap; }
+.yt-grid-scroll { max-height: none; padding-right: 0; }
+@media (max-width: 640px) {
+    .news-controls { align-items: flex-start; }
+    .briefing-header-left { flex-wrap: wrap; gap: 6px 10px; }
+}

@@ -3,33 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News — Gregoire Picher</title>
+    <title>News — Grégoire Picher</title>
     <meta name="description" content="Curated industry news: Animation, VFX, Pipeline, AI, and more.">
-    <link rel="icon" type="image/png" href="images/Icon_large_cropped_IdexCol_Alpha.png">
-    <link rel="apple-touch-icon" href="images/Icon_large_cropped_IdexCol_Alpha.png">
+    <link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="news.css">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTNNDZRZF1"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-HTNNDZRZF1');
+        if (location.hostname.endsWith('gregoirepicher.com')) gtag('config', 'G-HTNNDZRZF1');
     </script>
 </head>
 <body>
 
-    <header class="site-header">
-        <nav class="nav">
-            <a href="index.html" class="nav-logo">GP</a>
-            <ul class="nav-links">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#experience">Experience</a></li>
-                <li><a href="news.html" class="nav-active">News</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+    <header class="site-bar"><div class="shell"><a class="site-name" href="index.html">Grégoire Picher</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#projects">Projects</a><a href="news.html" aria-current="page">News</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></div></header>
 
     <section class="news-hero">
         <div class="container">
@@ -92,10 +86,10 @@
                 <span class="chat-title">AI News Assistant</span>
             </div>
             <button class="chat-toggle" aria-label="Toggle chat">
-                <span id="chat-toggle-icon">&#9660;</span>
+                <span id="chat-toggle-icon">&#9650;</span>
             </button>
         </div>
-        <div id="chat-body" class="chat-body">
+        <div id="chat-body" class="chat-body chat-body-collapsed">
             <div id="chat-messages" class="chat-messages">
                 <div class="chat-message chat-ai">
                     <p>Hi! I can help you explore today's news. Try asking:</p>
@@ -117,13 +111,14 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 Gregoire Picher</p>
+            <p>&copy; 2026 Grégoire Picher</p>
         </div>
     </footer>
 
 <script>
 // ─── Configuration ────────────────────────────────────────────────────
-const WORKER_URL = "https://news-worker.gregoirepicher.workers.dev";
+// On a local test site the server forwards /api calls to the worker.
+const WORKER_URL = location.hostname === "localhost" ? location.origin : "https://news-worker.gregoirepicher.workers.dev";
 const BACKEND = WORKER_URL || "http://localhost:5000";
 const FEEDS_ENDPOINT = WORKER_URL ? BACKEND + "/api/feeds" : BACKEND + "/feeds";
 const YOUTUBE_ENDPOINT = BACKEND + "/api/youtube";
@@ -142,7 +137,7 @@ const CATEGORY_ORDER = [
 // ─── State ────────────────────────────────────────────────────────────
 let allArticles = {};
 let ytVideos = [];
-let chatOpen = true;
+let chatOpen = false;
 
 // ─── Saved Items (localStorage) ──────────────────────────────────────
 function getSavedItems() {
