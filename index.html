@@ -28,23 +28,23 @@ if (location.hostname.endsWith('gregoirepicher.com')) gtag('config', 'G-HTNNDZRZ
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-bar"><div class="shell"><a class="site-name" href="index.html">Grégoire Picher</a><nav class="site-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="news.html">News</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<header class="site-bar"><div class="shell"><a class="site-name" href="index.html">Grégoire Picher</a><nav class="site-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="news.html">News</a><a href="#about">About</a><a href="gregoire-picher-cv.pdf" target="_blank" rel="noopener">CV</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main">
 <section class="hero shell" id="top">
 <div>
 <h1>Grégoire Picher</h1>
 <p class="role">CG Supervisor &amp; Creative Technologist</p>
 <p class="pitch">I lead CG teams and build tools that give artists more room to do their best work.</p>
-<div class="actions"><a class="button solid" href="#work">See selected work</a><a class="button" href="#projects">Things I’ve built</a></div>
+<div class="actions"><a class="button solid" href="#work">See selected work</a><a class="button" href="#projects">Side projects</a></div>
 </div>
 <figure class="portrait"><img src="assets/portrait.webp" width="900" height="900" alt="Illustrated portrait of Grégoire Picher"></figure>
 </section>
 
 <section class="section raised work" id="work"><div class="shell">
 <div class="section-head"><h2>Selected work</h2><p>Animated series and features I helped bring to the screen, newest credits first.</p></div>
-<div class="lead-grid">
-<a class="card lead" href="https://www.youtube.com/watch?v=kBLJG3GH43s" target="_blank" rel="noopener noreferrer">
-    <div class="frame"><img src="assets/dora.webp" alt="" fetchpriority="high"></div>
+<div class="top-grid">
+<a class="card" href="https://www.youtube.com/watch?v=kBLJG3GH43s" target="_blank" rel="noopener noreferrer">
+    <div class="frame"><img src="assets/dora.webp" alt="" loading="lazy"></div>
     <h3>DORA</h3>
     <p class="role">CG Supervisor · Pipeline Studios</p>
     <p class="note">Oversaw CG workflows and production tools on seasons 2 and 3.</p>
@@ -131,25 +131,25 @@ if (location.hostname.endsWith('gregoirepicher.com')) gtag('config', 'G-HTNNDZRZ
 <section class="section" id="projects"><div class="shell">
 <div class="section-head"><h2>Built on my own time</h2><p>Games, films, books and tools I make outside the studio.</p></div>
 <div class="lead-grid flip">
-<a class="card lead" href="derby-time.html">
-    <div class="frame"><img src="assets/derby-time.webp" alt="" loading="lazy"></div>
+<div class="card lead">
+    <a class="frame" href="derby-time.html" tabindex="-1" aria-hidden="true"><img src="assets/derby-time.webp" alt="" loading="lazy"></a>
     <h3>Derby Time</h3>
     <p class="role">Playable game · Unreal Engine</p>
     <p class="note">A home run derby in six ballparks, playable in the browser, alone or against a friend.</p>
-    <span class="go">Play it now</span>
-</a>
+    <p class="links"><a class="go" href="derby-time.html">Play it now</a><a class="go" href="derby/film.html" data-film="derby/film/hype.mp4" data-title="Derby Time hype tape">Watch the hype tape</a></p>
+</div>
 <a class="card" href="new-specs.html">
     <div class="frame"><img src="assets/new-specs.webp" alt="" loading="lazy"></div>
     <h3>New Specs</h3>
     <p class="role">AI short film</p>
     <span class="go">Watch the short</span>
 </a>
-<a class="card" href="https://www.classiceditionsgallery.com/">
-    <div class="frame"><div class="covers"><img src="assets/cover-frankenstein.webp" alt=""><img src="assets/cover-jekyll-hyde.webp" alt=""><img src="assets/cover-hamlet.webp" alt=""></div></div>
+<div class="card">
+    <a class="frame" href="https://www.classiceditionsgallery.com/" tabindex="-1" aria-hidden="true"><div class="covers"><img src="assets/cover-frankenstein.webp" alt=""><img src="assets/cover-jekyll-hyde.webp" alt=""><img src="assets/cover-hamlet.webp" alt=""></div></a>
     <h3>Classic Editions Gallery</h3>
     <p class="role">Illustrated, annotated classics</p>
-    <span class="go">Visit the gallery</span>
-</a>
+    <p class="links"><a class="go" href="https://www.classiceditionsgallery.com/">Visit the gallery</a><a class="go" href="videos/classic-editions-studio-demo.mp4" data-film="videos/classic-editions-studio-demo.mp4" data-title="Classic Editions Studio demo">Watch the demo</a></p>
+</div>
 </div>
 <div class="news-strip"><div><h3>Industry News</h3><p>My own news reader for animation, VFX, pipeline and AI, with a daily AI-written briefing and an assistant you can question.</p></div><a class="button" href="news.html">Read today’s briefing</a></div>
 </div></section>
@@ -165,5 +165,22 @@ if (location.hostname.endsWith('gregoirepicher.com')) gtag('config', 'G-HTNNDZRZ
 </div></section>
 </main>
 <footer class="shell foot"><p>© 2026 Grégoire Picher</p><a href="#top">Back to top</a></footer>
+<dialog class="player" id="player"><form method="dialog"><button class="button">Close</button></form><video controls playsinline></video></dialog>
+<script>
+// Films open over the page. Without this script the links still go straight to the film.
+(() => {
+    const player = document.getElementById('player'), film = player.querySelector('video');
+    document.querySelectorAll('[data-film]').forEach(link => link.addEventListener('click', event => {
+        if (!player.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        player.setAttribute('aria-label', link.dataset.title);
+        film.src = link.dataset.film;
+        player.showModal();
+        film.play().catch(() => {});
+    }));
+    player.addEventListener('click', event => { if (event.target === player) player.close(); });
+    player.addEventListener('close', () => { film.pause(); film.removeAttribute('src'); film.load(); });
+})();
+</script>
 </body>
 </html>

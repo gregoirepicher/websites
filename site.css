@@ -49,7 +49,10 @@ h3 { font-size: 1.15rem; font-weight: 620; line-height: 1.25; }
 .hero .role { margin-top: 26px; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; color: var(--accent); }
 .hero .pitch { margin-top: 10px; max-width: 34ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--muted); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.portrait { max-width: 440px; justify-self: end; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2a4468, #121a27 72%); }
+/* The head stays crisp. The fade at the shoulders is part of the image; the glow behind it is drawn here. */
+.portrait { position: relative; max-width: 480px; justify-self: end; }
+.portrait::before { content: ""; position: absolute; inset: -8%; background: radial-gradient(closest-side at 52% 46%, rgba(76, 120, 178, .62), rgba(52, 84, 128, .3) 52%, transparent); }
+.portrait img { position: relative; }
 
 /* Sections */
 .section { padding-block: clamp(56px, 8vw, 112px); }
@@ -57,7 +60,11 @@ h3 { font-size: 1.15rem; font-weight: 620; line-height: 1.25; }
 .section-head { display: grid; gap: 14px; max-width: 640px; margin-bottom: clamp(28px, 4vw, 48px); }
 .section-head p { color: var(--muted); }
 
-/* Work: one lead credit with two beside it, then rows of four */
+/* Work: three recent credits, then rows of four */
+.top-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px; }
+.top-grid h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-stretch: 112%; }
+
+/* Projects: one lead with two beside it */
 .lead-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 28px; }
 .lead-grid > :first-child { grid-column: span 8; grid-row: span 2; }
 .lead-grid > :not(:first-child) { grid-column: span 4; }
@@ -68,19 +75,27 @@ h3 { font-size: 1.15rem; font-weight: 620; line-height: 1.25; }
 .group-title + .row-grid { margin-top: 26px; }
 
 .card { display: block; }
-.card .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--bg-raised); }
+.card .frame { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--bg-raised); }
 .card .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .4s; }
 .card h3 { margin-top: 14px; }
 .card .role { color: var(--accent); font-size: .95rem; margin-top: 3px; }
 .card .note { color: var(--muted); font-size: .95rem; line-height: 1.5; margin-top: 6px; }
 .card .go { display: inline-block; margin-top: 8px; font-size: .95rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .3em; transition: text-decoration-color .2s; }
-.card:hover .go { text-decoration-color: var(--accent); }
+a.card:hover .go, .links .go:hover { text-decoration-color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .card.lead h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-top: 18px; font-stretch: 112%; }
 .card.lead .role, .card.lead .note { font-size: 1.05rem; }
 @media (hover: hover) {
     .work .frame img { filter: saturate(.86) brightness(.94); }
     .card:hover .frame img { transform: scale(1.03); filter: none; }
 }
+
+/* Film player */
+.player { width: min(1200px, 94vw, 150vh); max-width: none; max-height: none; padding: 0; border: 0; background: none; color: var(--text); overflow: visible; }
+.player::backdrop { background: rgba(6, 8, 12, .9); }
+.player form { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.player .button { background: var(--bg-raised); color: var(--text); font-family: inherit; cursor: pointer; }
+.player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); }
 
 /* Book covers tile */
 .covers { display: flex; justify-content: center; align-items: center; gap: 5%; height: 100%; padding: 5% 8%; background: radial-gradient(circle at 50% 30%, #2b2f38, #12151b); }
@@ -111,6 +126,7 @@ h3 { font-size: 1.15rem; font-weight: 620; line-height: 1.25; }
     .hero { grid-template-columns: 1fr; }
     .portrait { order: -1; justify-self: start; width: 52%; }
     .lead-grid > :not(:first-child), .lead-grid.flip > :nth-child(n) { grid-column: 1 / -1; }
+    .top-grid { grid-template-columns: 1fr; }
     .row-grid { gap: 28px 16px; }
     .row-grid .note { display: none; }
     .news-strip { flex-direction: column; align-items: flex-start; }
