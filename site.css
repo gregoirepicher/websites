@@ -4,6 +4,7 @@
     color-scheme: dark;
     --bg: #0d1016;
     --bg-raised: #141922;
+    --bg-section: #1a2536;
     --line: rgba(190, 208, 232, 0.14);
     --text: #eef1f6;
     --muted: #a3aebf;
@@ -56,7 +57,15 @@ h3 { font-size: 1.15rem; font-weight: 620; line-height: 1.25; }
 
 /* Sections */
 .section { padding-block: clamp(56px, 8vw, 112px); }
-.section.raised { background: var(--bg-raised); border-block: 1px solid var(--line); }
+/* The lighter blue eases in and out of the page colour, so no edge shows between sections. */
+.section.raised {
+    --fade: min(clamp(140px, 17vw, 240px), 42%);
+    --ease-in: color-mix(in srgb, var(--bg-section) 16%, var(--bg));
+    --ease-mid: color-mix(in srgb, var(--bg-section) 50%, var(--bg));
+    --ease-out: color-mix(in srgb, var(--bg-section) 84%, var(--bg));
+    background: linear-gradient(var(--bg), var(--ease-in) calc(var(--fade) * .25), var(--ease-mid) calc(var(--fade) * .5), var(--ease-out) calc(var(--fade) * .75), var(--bg-section) var(--fade),
+        var(--bg-section) calc(100% - var(--fade)), var(--ease-out) calc(100% - var(--fade) * .75), var(--ease-mid) calc(100% - var(--fade) * .5), var(--ease-in) calc(100% - var(--fade) * .25), var(--bg));
+}
 .section-head { display: grid; gap: 14px; max-width: 640px; margin-bottom: clamp(28px, 4vw, 48px); }
 .section-head p { color: var(--muted); }
 
@@ -96,10 +105,6 @@ a.card:hover .go, .links .go:hover { text-decoration-color: var(--accent); }
 .player form { display: flex; justify-content: flex-end; margin-bottom: 14px; }
 .player .button { background: var(--bg-raised); color: var(--text); font-family: inherit; cursor: pointer; }
 .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); }
-
-/* Book covers tile */
-.covers { display: flex; justify-content: center; align-items: center; gap: 5%; height: 100%; padding: 5% 8%; background: radial-gradient(circle at 50% 30%, #2b2f38, #12151b); }
-.covers img { width: 25% !important; height: auto !important; aspect-ratio: 2 / 3; border-radius: 3px; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
 
 .news-strip { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--line); }
 .news-strip p { color: var(--muted); max-width: 60ch; margin-top: 6px; }
